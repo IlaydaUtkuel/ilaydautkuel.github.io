@@ -9,7 +9,7 @@ import { gsap } from 'gsap';
 // ========================================
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x080d18);
+scene.background = null;
 
 const camera = new THREE.PerspectiveCamera(
     45,
@@ -26,9 +26,11 @@ camera.lookAt(0, 1.3, 0);
 // ========================================
 
 const renderer = new THREE.WebGLRenderer({
-    antialias: true
+    antialias: true,
+    alpha: true
 });
 
+renderer.setClearColor(0x000000, 0);
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -70,6 +72,7 @@ const floor = new THREE.Mesh(
 
 floor.rotation.x = -Math.PI / 2;
 scene.add(floor);
+floor.visible = false;
 
 // ========================================
 // 5. CAMERA CONTROLS
