@@ -306,6 +306,9 @@ loader.load(
                 // Detach sign from robot, preserving world position
                 scene.attach(robot.sign);
 
+                // Move both name signs lower
+                robot.sign.position.y -= 1.6;
+
                 // Face the sign towards the viewer
                 robot.sign.rotation.set(0, 0, 0);
 
