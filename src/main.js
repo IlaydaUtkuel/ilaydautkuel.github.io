@@ -307,7 +307,7 @@ loader.load(
                 scene.attach(robot.sign);
 
                 // Move both name signs lower
-                robot.sign.position.y -= 1.6;
+                // Final position is controlled by the timeline.
 
                 // Face the sign towards the viewer
                 robot.sign.rotation.set(0, 0, 0);
@@ -323,7 +323,7 @@ loader.load(
                 robot.sign.position,
                 {
                     x: robot.settings.signX,
-                    y: 0.65,
+                    y: -0.65,
                     z: 0.25,
                     duration: 1,
                     ease: 'power2.out'
