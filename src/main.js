@@ -532,6 +532,19 @@ const portfolioSections = {
             </div>
 
             <div class="portfolio-card">
+                <span class="portfolio-tag">ARTIFICIAL INTELLIGENCE</span>
+                <h3>Offline AI – Local Voice Assistant</h3>
+                <p>Independent Engineering Project | 2026</p>
+                <p>Development of a fully offline AI voice assistant
+                integrating speech-to-text, local large language models
+                and text-to-speech synthesis without relying on
+                cloud services or internet connectivity.</p>
+                <p>Python, Faster-Whisper, Local LLMs, Piper TTS,
+                NVIDIA CUDA and Ubuntu Linux.</p>
+                <p><strong>Status:</strong> In development.</p>
+            </div>
+
+            <div class="portfolio-card">
                 <span class="portfolio-tag">ROBOTICS SIMULATION</span>
                 <h3>Autonomous Kitchen Robot Simulation</h3>
                 <p>Three-dimensional industrial kitchen environment,
