@@ -40,10 +40,52 @@ canvas {
 </style>
 </head>
 <body>
-<video id="neural-video" autoplay muted loop playsinline preload="auto">
-    <source src="/videos/neural-mobile.mp4" media="(max-width: 767px)" type="video/mp4">
-    <source src="/videos/neural-background.mp4" type="video/mp4">
+<video
+    id="neural-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    webkit-playsinline
+    preload="auto">
 </video>
+
+<script>
+(() => {
+    const video = document.getElementById("neural-video");
+    const mobile = window.matchMedia("(max-width: 767px)");
+
+    function selectVideo() {
+        const selected = mobile.matches
+            ? "/videos/neural-mobile.mp4"
+            : "/videos/neural-background.mp4";
+
+        if (!video.src.endsWith(selected)) {
+            video.src = selected + "?v=3";
+            video.load();
+        }
+
+        video.play().catch(error => {
+            console.log("Video autoplay bekliyor:", error);
+        });
+    }
+
+    video.addEventListener("canplay", () => {
+        video.play().catch(() => {});
+    });
+
+    document.addEventListener("touchstart", selectVideo, {
+        once: true,
+        passive: true
+    });
+
+    document.addEventListener("click", selectVideo, {
+        once: true
+    });
+
+    selectVideo();
+})();
+</script>
 <div id="app"></div>
 <script type="module" src="/src/main.js"></script>
 </body>
